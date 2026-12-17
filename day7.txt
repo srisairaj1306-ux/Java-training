@@ -1,0 +1,210 @@
+array
+------
+1) check the given lucky number checks in the array last digite of 
+the element if the lucky number and the last elemnt of the array is 
+equal sum the array element
+code:
+-----
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+            int l=sc.nextInt();
+            int sum=0;
+            for(int i=0;i<n;i++){
+                if(arr[i]%10==l)
+                    sum=sum+arr[i];
+            }
+            System.out.println(sum);
+        
+}}
+output:
+------
+4
+12
+11
+22
+40
+2
+34
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+if array have an lucky number sum the array values
+
+code:
+-----
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+            int l=sc.nextInt();
+            int sum=0;
+            for(int i=0;i<n;i++){
+                int num=arr[i];
+                while(num>0){
+                    if(num%10==l){
+                    sum=sum+arr[i];
+                    break;}
+                    num=num/10;
+                }
+                
+            }
+            System.out.println(sum);
+}}
+output:
+4
+23
+32
+42
+33
+2
+97
+-----------------------------------------------------------------------------------------------------------------------------------------------
+find maximum and 2nd maximum number in the array
+------------------------------------------------
+code:
+----
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+            arr[i]=sc.nextInt();}
+        Arrays.sort(arr);
+         System.out.println("min value:"+arr[0]);
+         System.out.println("2nd max value:"+arr[n-2]);
+         System.out.println("max value:"+arr[n-1]);
+
+}}
+output:
+------
+4
+2
+5
+3
+4
+min value:2
+2nd max value:4
+
+alternate methed:(without sorting method);
+--------- ------
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+            int max=Integer.MIN_VALUE,mi=-1;
+            for(int i=0;i<n;i++){
+                if(max<arr[i]){
+                   max=arr[i];
+                mi=i; 
+                }
+            }
+            
+             max=Integer.MIN_VALUE;
+             for(int i=0;i<n;i++){
+                 if(max<arr[i] && i!=mi)
+                max=arr[i];
+                
+            }
+        System.out.println(max);
+}}
+
+output:
+------
+4
+45
+35
+75
+65
+65
+------------------------------------------------------------------------
+find min max alternaite method:
+-------------------------------
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int max=arr[0],smax=arr[1];
+      if(max<smax){
+        max=arr[1];
+        smax=arr[0];
+      }
+      for(int i=2;i<n;i++){
+        if(max<arr[i]){
+          smax=max;
+          max=arr[i];
+        }
+        else if(smax<arr[i] && max>arr[i])
+        smax=arr[i];
+      }System.out.println(smax);
+    }
+}
+output:
+5
+-2
+-1
+-4
+-12
+-0
+-1
+----------------------------------------------------------------------------------------------------------------------------
+array la user kekura greaatest number aa find panni tharanum(K^th maximum):
+------------------------------------------------------------
+code:
+-----
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int k=sc.nextInt();
+        int arr2[]=new int[n];
+        int max=0,mi=0;
+        for(int i=0;i<k;i++){
+            max=Integer.MIN_VALUE;
+            mi=-1;
+            for(int j=0;j<n;j++){
+                if(arr2[j]==0 && max<arr[j] ){
+                    max=arr[j];
+                    mi=j;
+                }
+            }
+            arr2[mi]=1;
+        }
+        System.out.println(max);
+        }}
+output:
+-------
+5
+10
+20
+50
+30
+20
+4
+20
+-----------------------------------------------------------------------------------------------------------------------

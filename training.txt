@@ -1,0 +1,322 @@
+ternery operator to find big num
+------- ---------
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+    Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+        int b=sc.nextInt();
+        int c=sc.nextInt();
+        int d=sc.nextInt();
+        int big=(a>b && a>c)?(a>c && a>d?a:(c>d?c:d)):(b>c && b>d?b:(c>d?c:d));
+        System.out.println(big);
+    }
+}
+-------------------------------------------------------------------------------------------------------------------------------------------
+simple if to satisfry the 3 condition
+------ -- -- -------- --- - ----------
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+    Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+      if(a%5==0){
+        System.out.println("hi");
+      }
+      if (a%3==0){
+        System.out.println("Hello");
+      }
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------------------------
+without % to print odd or even
+------- - -- ----- --- -- -----
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+    Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+      if((a/2)*2==a){
+        System.out.println("even");
+      }
+      else{
+        System.out.print("odd");
+      }
+    }
+}
+------------------------------------------
+another example
+------- -------
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+    Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+      if((a&1)==0){
+        System.out.println("even");
+      }
+      else{
+        System.out.print("odd");
+      }
+    }
+}
+---------------------------------------------------------------------------------------------------------------------------------------------
+nested if (
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+    Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+        int b=sc.nextInt();
+      if(a!=0 && b!=0 && a%b==0 ){
+        int c=a%b;
+        if(c%2==0){
+           System.out.println("Quotient:"+c);
+          System.out.println("even Quotient");
+        }else{
+          System.out.println("Quotient:"+c);
+          System.out.println("odd Quotient");
+        }
+      }
+      else{
+        if(a==0){
+          System.out.println("a value is invalid ");
+        }
+        if (b==0){
+          System.out.println("a value is invalid");
+        }
+        System.out.println("not divisible");
+      }
+    }
+}
+-------------------------------------------------------------------------------------------------------------------------
+Problem Statement:
+
+A shopping mall named Royal Trends is organizing a grand shopping festival during the holiday season. The management announces that customers will receive discounts based on the total amount of their purchases. Customers purchasing products worth less than ₹1,000 will not receive any discount. Customers spending between ₹1,000 and ₹4,999 will receive a 10% discount, while customers spending between ₹5,000 and ₹9,999 will receive a 20% discount. Customers whose purchases reach ₹10,000 or more will receive a 30% discount.
+
+A cashier named Divya is responsible for calculating the final bills, but the increasing number of customers makes manual calculations difficult. She requests the development team to create an automated billing application.
+
+Given the total purchase amount of a customer, write a Java program to calculate the discount amount and the final amount payable.
+
+Sample Input 1:
+
+800
+
+Sample Output 1:
+
+Discount: 0
+
+Final Amount: 800
+
+Sample Input 2:
+
+3000
+
+Sample Output 2:
+
+Discount: 300
+
+Final Amount: 2700
+
+Sample Input 3:
+
+12000
+
+Sample Output 3:
+
+Discount: 3600
+
+Final Amount: 8400
+
+Constraints:
+
+0 ≤ Purchase Amount ≤ 1000000
+
+Use conditional statements.
+
+Calculate the discount based on the applicable purchase range.
+
+o/p:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+    Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+      int dis=0;
+      if(a>10000){
+         dis=a*30/100;
+      }
+      else if (a>5000){
+         dis=a*20/100;
+      }
+      else if(a>9000){
+         dis=a*20/100;
+      }
+      else if (a>1000){
+        dis=a*10/100;
+      }
+        System.out.println("discount:"+dis);
+        System.out.println("total amount:"+(a-dis));
+    }
+}
+-------------------------------------------------------------------------------------------------------------------------
+switch case with out break 
+------ ---- ---- --- -----
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+    Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+      int sum=10;      
+    switch(a){
+      case 1:
+        sum+=5;
+      case 2:
+        sum+=9;
+      case 3:
+        sum+=8;
+      default:
+        sum=sum-5;
+    }
+      System.out.println(sum);
+    }
+}
+  
+------------------------------------------------------------------------------------------------------------------------
+Problem Statement:
+
+A research laboratory named Quantum Labs is developing a numerical verification system for its experimental equipment. Every machine receives a unique identification number, and the laboratory believes that certain numbers possess a special mathematical property.
+
+The verification system first calculates the square of the entered number. It then separates the squared result into two portions. The right-hand portion must contain the same number of digits as the original number, while the remaining digits form the left-hand portion.
+
+The system adds these two portions together. If the resulting value matches the original identification number, the equipment is classified as successfully verified.
+
+The laboratory scientist, Dr. Evelyn, asks a software engineer named Martin to implement this verification mechanism.
+
+Given a number, determine whether it satisfies the laboratory's mathematical verification rule.
+
+Sample Input 1:
+
+45
+
+Sample Output 1:
+
+Verified
+
+Sample Input 2:
+
+55
+
+Sample Output 2:
+
+Verified
+
+Sample Input 3:
+
+23
+
+Sample Output 3:
+
+Not Verified
+
+o/p
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+    Scanner sc=new Scanner(System.in);
+      int a=sc.nextInt();
+      int b=a*a;
+      int len=1;
+       while(len<=a){
+       len= len*10;
+      }
+      int lhs=b%100;
+      int rhs=b/100;
+     int c=rhs+lhs;
+      if (a==c){
+        System.out.println("verified");
+      
+      }else{
+         System.out.println(" not verified");
+      }
+    }
+}
+
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+    Scanner sc=new Scanner(System.in);
+      int a=sc.nextInt();
+      int b=a*a;
+      int d=1,cp=a;
+       while(a>0){
+       d= d*10;
+         a=a/10;
+      }
+      int lhs=b%d;
+      int rhs=b/d;
+     int c=lhs+rhs;
+      if (c==cp){
+        System.out.println("verified");
+      
+      }else{
+         System.out.println(" not verified");
+      }
+    }
+}
+
+-------------------------------------------------------------------------------------------------------------------
+Problem Statement:
+
+Dr. Vikram and his research assistants, Elena and Joshua, are developing an experimental machine that transforms numerical energy codes. Whenever a number is supplied to the machine, it separates the individual digits, calculates the square of each digit, and combines the results by adding them together. The newly generated value is then supplied back into the machine, and the same transformation continues repeatedly.
+
+During their experiments, Elena discovers that certain energy codes eventually produce the value 1, while others repeatedly generate the same sequence of values without ever reaching 1. The research team considers a machine stable only when its energy code eventually reaches 1. Joshua is assigned to develop a program that determines whether a given energy code leads to a stable condition or becomes trapped in an endless cycle.
+
+Help Joshua develop a Java program that displays Stable if the transformation eventually reaches 1; otherwise, display Unstable.
+
+Sample Input
+
+Sample Output
+
+19
+
+Stable
+
+2
+
+Unstable
+
+7
+
+Stable
+
+Sample Explanation:
+
+For input 19:
+
+op
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+    Scanner sc=new Scanner(System.in);
+      int a=sc.nextInt();
+      while(a>9){
+        int sum=0;
+        while(a>0){
+           int b=a%10;
+        int c=b*b;
+          sum=sum+(c);
+          a=a/10;
+        }
+        a=sum;
+      }
+      if(a==1){
+        System.out.println("stable");
+      }else{
+        System.out.println(" not stable");
+      }
+    }
+}
