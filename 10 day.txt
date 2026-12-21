@@ -1,0 +1,563 @@
+leetcode:11
+class Solution {
+    public int maxArea(int[] hei) {
+        int n = hei.length;
+        int l=0;
+        int r=n-1;
+       int  max=0;
+        while(l<r){
+       int mhei=Math.min(hei[l],hei[r]);
+       int w=r-l;
+       int area=(mhei*w);
+       max=Math.max(max,area);
+       if(hei[l]<hei[r]){
+        l++;
+       }else{
+        r--;
+       }
+        }
+        return max;
+    }
+----------------------------------------------------------------------------------------------------------------------------------------------
+rotton orange:
+import java.util.*;
+public class Main {
+  static int row,col;
+  public static void process(int arr[][],int i,int j,int row,int col){
+    
+  }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int fresh=0,min=0;
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+        for(int i=0;i<n;i++){
+          for(int j=0;j<m;j++){
+            arr[i][j]=sc.nextInt();
+          if(arr[i][j]==1)
+          fresh++;
+          }
+        }
+        if(fresh==0)
+        System.out.println(min);
+        else{
+          boolean rotten=true;
+          while(rotten){
+            rotten=false;
+            for(int i=0;i<n;i++){
+              for(int j=0;j<m;j++){
+                if(arr[i][j]==2){
+                  if(i<n-1 && arr[i+1][j]==1){
+                    arr[i+1][j]=3;
+                    fresh--;
+                    rotten=true;
+                  }
+                  if(i>0 && arr[i-1][j]==1){
+                    arr[i-1][j]=3;
+                    fresh--;
+                    rotten=true;
+                  }
+                  if(j<m-1 && arr[i][j+1]==1){
+                    arr[i][j+1]=3;
+                    fresh--;
+                    rotten=true;
+                  }           
+                  if(j>0 && arr[i][j-1]==1){
+                    arr[i][j-1]=3;
+                    fresh--;
+                    rotten=true;
+                  }
+                }
+              }
+            }
+            for(int i=0;i<n;i++){
+              for(int j=0;j<m;j++){
+                if(arr[i][j]==3){
+                  arr[i][j]=2;
+                }
+              }
+            }
+            if(rotten)
+            min++;
+          }
+          if(fresh==0)
+          System.out.println(min);
+          else
+          System.out.println("-1");
+        }
+    }
+}
+output:
+======
+4 5
+0 2 1 1 0
+0 1 1 1 0
+1 1 0 1 0
+0 1 0 1 1
+6
+---------------------------------------------------------------------------------------------------------------------------------------------
+The Railway Cargo Loading Challenge
+
+Problem Statement
+
+A railway logistics corporation managed by Jonathan transports cargo containers of different weights using a specially designed cargo train.
+
+The containers arrive at the loading station in a predetermined sequence, and their order cannot be changed. Each day, the train transports a consecutive group of containers whose combined weight does not exceed its carrying capacity.
+
+A container cannot be divided into smaller portions, and every container must be transported within D days.
+
+The production manager, Madhumitha, wants to hire a train with the smallest possible carrying capacity because hiring costs increase with capacity.
+
+Given the container weights and the maximum permitted delivery duration, determine the minimum train capacity required to complete the transportation.
+
+Input Format
+
+The first line contains two integers N and D representing the number of containers and the maximum permitted delivery duration.
+
+The second line contains N container weights.
+
+Output Format
+
+Print the minimum carrying capacity required to transport all containers within D days.
+
+Sample Input 1:
+10 5
+1 2 3 4 5 6 7 8 9 10
+
+Sample Output 1:
+15
+
+Sample Input 2:
+6 3
+3 2 2 4 1 4
+
+Sample Output 2:
+6
+
+Sample Input 3:
+5 4
+1 2 3 1 1
+
+Sample Output 3:
+3
+
+Constraints
+
+1 ≤ D ≤ N ≤ 10⁵
+
+1 ≤ arr[i] ≤ 10⁹
+
+The original container order must be preserved.
+
+Containers cannot be divided.
+
+Use long for carrying capacity.
+
+Expected time complexity: O(N log S), where S is the sum of all weights.
+
+Expected auxiliary space complexity: O(1).
+code:
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+      int d=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+            arr[i]=sc.nextInt();
+        }
+        int max=0;
+      
+      for(int i=0;i<n;i++){
+        if(max<arr[i])
+          max=arr[i];
+      }
+      while(true){
+      int load=0;
+      int day=1;
+      for(int c:arr){
+        if(load+c>max){
+          day++;
+          load=0;
+        }
+        load=load+c;
+      }
+      if(day<=d){
+        break;
+      }else{
+        max++;
+      }
+    }
+      System.out.println(max);
+    }
+}
+output:
+=======
+10
+5
+1 2 3 4 5 6 7 8 9 10
+15
+-------------------------------------------------------------------------------------------------------------------------------------------
+The International Art Exhibition
+
+Concepts: Matrix rotation and in-place modification.
+
+Problem Statement
+
+An artist named Leonardo creates a digital painting using a square arrangement of colored tiles. Each tile is represented by an integer identifying its color.
+
+During an international exhibition, the event coordinator, Samantha, discovers that the painting must be displayed after turning it exactly 90 degrees in the clockwise direction.
+
+Since the digital display system has limited memory, the technical team cannot create another painting of the same size. Instead, they must rearrange the tiles within the existing display.
+
+Given the original painting, help the technical team generate the modified arrangement.
+
+Input Format
+
+The first line contains an integer N.
+
+The next N lines contain N integers representing the painting.
+
+Output Format
+
+Print the painting after rotating it 90 degrees clockwise.
+
+Sample Input 1:
+
+3
+1 2 3
+4 5 6
+7 8 9
+
+Sample Output 1:
+
+7 4 1
+8 5 2
+9 6 3
+
+Sample Input 2:
+
+2
+1 2
+3 4
+
+Sample Output 2:
+
+3 1
+4 2
+
+Sample Input 3:
+
+1
+10
+
+Sample Output 3:
+
+10
+
+Constraints
+
+1 ≤ N ≤ 500
+
+−10⁹ ≤ arr[i][j] ≤ 10⁹
+
+Do not create an additional matrix.
+
+The rotation must be performed in place.
+
+Expected time complexity: O(N²).
+
+Expected auxiliary space complexity: O(1).
+
+code:
+======
+
+------------------------------------------------------------------------------------------------------------------------------------
+The Robot's Warehouse Exploration
+
+Concepts: Spiral matrix traversal and boundary management.
+
+Problem Statement
+
+A logistics company develops an automated robot under the supervision of engineers Ethan and Vaishnavi. The robot is responsible for collecting packages from a rectangular warehouse containing several storage compartments.
+
+The robot begins its journey at the top-left compartment and initially moves towards the right. Whenever it reaches the warehouse boundary or a previously visited compartment, it turns 90 degrees clockwise and continues its journey.
+
+The robot must visit every compartment exactly once until all packages have been collected.
+
+Given the identification numbers of the packages stored in the warehouse, determine the order in which the robot collects them.
+
+Packages collected: 12 / 12
+
+1 2 3 4 8 12 11 10 9 5 6 7
+
+ResetPreviousNext
+
+Input Format
+
+The first line contains R and C.
+
+The next R lines contain C integers representing package identification numbers.
+
+Output Format
+
+Print the package identification numbers in the order in which the robot collects them.
+
+Sample Input 1:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+
+Sample Output 1:
+
+1 2 3 6 9 8 7 4 5
+
+Sample Input 2:
+
+3 4
+1 2 3 4
+5 6 7 8
+9 10 11 12
+
+Sample Output 2:
+
+1 2 3 4 8 12 11 10 9 5 6 7
+
+Sample Input 3:
+
+2 2
+10 20
+30 40
+
+Sample Output 3:
+
+10 20 40 30
+
+Constraints
+
+1 ≤ R, C ≤ 500
+
+−10⁹ ≤ arr[i][j] ≤ 10⁹
+
+Every position must be visited exactly once.
+
+Do not use an additional visited matrix.
+
+Expected time complexity: O(R × C).
+
+Expected auxiliary space complexity: O(1), excluding output storage.
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+       int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+               arr[i][j]=sc.nextInt(); 
+            }
+        }
+       int top=0,bottom=n-1,left=0,right=m-1;
+       while(top<=bottom && left<=bottom){
+          for(int i=left;i<=right;i++){
+             System.out.print(arr[top][i]+" ");
+         }top++;
+          for(int i=top;i<=bottom;i++){
+              System.out.print(arr[i][right]+" ");
+          }right--;
+          for(int i=right;i>=left;i--){
+              System.out.print(arr[bottom][i]+" ");
+          }bottom--;
+          for(int i=bottom;i>=top;i--){
+            System.out.print(arr[i][left]+" "); 
+          }left++;
+       }
+    }
+}
+out put:
+3 4
+1 2 3 4
+5 6 7 8
+9 12 12 14
+1 2 3 4 8 14 12 12 9 5 6 7 6 
+----------------------------------------------------------------------
+sring reverse and palindrome or not:
+--------------------------------------
+code:
+=====
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        String a=sc.nextLine();
+           String b="";
+       for(int i=a.length()-1;i>=0;i--){
+          b=b+a.charAt(i);
+       }System.out.println(b);
+       if(a.equals(b)){
+          System.out.println("palindrome");
+       }else{
+          System.out.println("not palindrome");
+       }
+    }
+}
+
+out put:
+--------
+srs
+srs
+ palindrome
+
+another type:
+======= =====
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        String a=sc.nextLine();
+       int left=0;
+       int right=a.length()-1;
+       int f=0;
+       while(left<right){
+          if(a.charAt(left)!=a.charAt(right)){
+             f=1;
+             break;
+          }
+          left++;
+          right--;
+       }
+       if(f==0){
+          System.out.println("palindrome");
+       }else{
+          System.out.println("not palindrome");
+       }
+    }
+}
+------------------------------------------------------------------------------------------------------------------
+The Secret Communication Analysis
+
+Concepts: String traversal, character classification and ASCII values.
+
+Problem Statement
+
+A cybersecurity organization develops a communication monitoring system under the supervision of Dr. Alexander. Every message received by the organization contains a combination of uppercase letters, lowercase letters, numerical digits, spaces and special characters.
+
+Before transferring the messages to the investigation department, his assistant, Nandhini, must prepare a statistical report describing the composition of each message.
+
+The report must separately identify the number of uppercase letters, lowercase letters, digits, spaces and special characters present in the received message.
+
+Write a Java program to generate the required communication report.
+
+Input Format
+
+A single line containing a string S representing the received message.
+
+Output Format
+
+Print five space-separated integers representing the number of uppercase letters, lowercase letters, digits, spaces and special characters, respectively.
+
+Sample Input 1:
+
+Hello World123!
+
+Sample Output 1:
+
+2 8 3 1 1
+
+Sample Input 2:
+
+JAVA2026
+
+Sample Output 2:
+
+4 0 4 0 0
+
+Sample Input 3:
+
+hello world
+
+Sample Output 3:
+
+0 10 0 1 0
+
+Sample Input 4:
+
+12345
+
+Sample Output 4:
+
+0 0 5 0 0
+
+Constraints
+
+1 ≤ S.length() ≤ 10⁵
+
+The string contains printable ASCII characters only.
+
+Every character must belong to exactly one category.
+
+Expected time complexity: O(N).
+
+Expected auxiliary space complexity: O(1).
+
+code:
+=====
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        String a=sc.nextLine();
+       int up=0,lo=0,dc=0,sp=0,spe=0;
+       for(int i=0;i<a.length();i++){
+          int ch=a.charAt(i);
+          if(ch>='A' && ch<='Z'){
+             up++;
+          }else if(ch>='a' && ch<='z'){
+             lo++;
+          }else if(ch>='0' && ch>='9'){
+             dc++;
+          }else if(ch==' '){
+             sp++;
+          }else{
+             spe++;
+          }
+       }
+       System.out.println(up+" "+lo+" "+dc+" "+sp+" "+spe);
+    }
+}
+output:
+======
+Sri@1310
+1 2 1 0 4
+
+another method:(using method)
+=============================
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        String a=sc.nextLine();
+       int up=0,lo=0,dc=0,sp=0,spe=0;
+       for(int i=0;i<a.length();i++){
+          int ch=a.charAt(i);
+          if(Character.isUpperCase(ch)){
+             up++;
+          }else if(Character.isLowerCase(ch)){
+             lo++;
+          }else if(Character.isDigit(ch)){
+             dc++;
+          }else if(ch==' '){
+             sp++;
+          }else{
+             spe++;
+          }
+       }
+       System.out.println(up+" "+lo+" "+dc+" "+sp+" "+spe);
+    }
+}
+------------------------------------------------------------------------------------------------------------------

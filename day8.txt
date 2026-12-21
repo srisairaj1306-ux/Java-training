@@ -1,0 +1,95 @@
+taping water problem
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        
+        for(int i=1;i<n-1;i++){
+            int lmax=0,rmax=0;
+            for(int j=i-1;j>=0;j--){
+                if(lmax<arr[j]){
+                    lmax=arr[j];
+                }
+            }
+            for(int j=i+1;j<n;j++){
+                if(arr[j]>rmax){
+                    rmax=arr[j];
+                }
+            }int min=Math.min(lmax,rmax);
+            int water=arr[i]-min;
+            int res=0;
+            for(int j=1;j<n;j++){
+                if((min-arr[i])>0){
+                    res=res+(arr[i]-min);
+        }
+            }System.out.println(res);
+        }
+        
+    }
+}
+another method :
+(
+-----------------
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n = sc.nextInt();
+      int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+      int lmax=0;
+      int l=0;
+      int r=n-1;
+      int res=0;
+      while(l<r){
+        if(arr[l]<arr[r]){
+          lmax=Math.max(lmax,arr[l]);
+          res=res+(lmax-arr[l]);
+            l++;
+        }
+        else{
+          lmax=Math.max(lmax,arr[r]);
+          res=res+(lmax-arr[r]);
+          r--;
+        }
+      }System.out.println(res);
+    }
+}
+------------------------------------------------------------------------------------------------------------------
+
+0 valus aa last aa arrange pannanum:
+------------------------------------
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n = sc.nextInt();
+      int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+      int i=0;
+      int j=0;
+      while(j<n){
+        if(arr[j]!=0){
+          int t=arr[i];
+          arr[i]=arr[j];
+          arr[j]=t;
+          i++;
+        }
+       j++;
+      }System.out.println(Arrays.toString(arr));
+    }
+}
+
+op:
+10
+7 0 4 2 5 0 6 4 0 5
+[7, 4, 2, 5, 6, 4, 5, 0, 0, 0]
+-----------------------------------------------------------------------------------------------------------------------
+
